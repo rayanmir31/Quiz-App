@@ -97,28 +97,28 @@ function nextQuestion() {
     // store final score in Firebase
     firebase.database().ref("responses/" + userId + "/score").set(score);
 
-  // calculate percentage
-let percentage = (score / questions.length) * 100;
+    // calculate percentage
+    let percentage = (score / questions.length) * 100;
 
-// store final score in Firebase
-firebase.database().ref("responses/" + userId + "/score").set(score);
+    // store final score in Firebase
+    firebase.database().ref("responses/" + userId + "/score").set(score);
 
-// show alert based on score
-if (percentage < 50) {
-  Swal.fire({
-    title: "Fail ",
-    text: `You scored ${percentage.toFixed(2)}%. Better luck next time!`,
-    icon: "error",
-    confirmButtonColor: "#d33",
-  });
-} else {
-  Swal.fire({
-    title: "Good Job ",
-    text: `You scored ${percentage.toFixed(2)}%! Keep it up!`,
-    icon: "success",
-    confirmButtonColor: "#3085d6",
-  });
-}
+    // show alert based on score
+    if (percentage < 50) {
+      Swal.fire({
+        title: "Fail ",
+        text: `You scored ${percentage.toFixed(2)}%. Better luck next time!`,
+        icon: "error",
+        confirmButtonColor: "#d33",
+      });
+    } else {
+      Swal.fire({
+        title: "Good Job ",
+        text: `You scored ${percentage.toFixed(2)}%! Keep it up!`,
+        icon: "success",
+        confirmButtonColor: "#3085d6",
+      });
+    }
 
     return;
   }
@@ -150,49 +150,38 @@ function startQuiz() {
 startQuiz();
 
 
- // ---------------- AUTH ----------------
-  function signup() {
-    var email = document.getElementById("email").value;
-    var password = document.getElementById("password").value;
-    auth.createUserWithEmailAndPassword(email, password)
-      .then(function (userCredential) {
-        Swal.fire("Signup Successful!", "Welcome " + userCredential.user.email, "success");
-        startQuiz();
-      })
-      .catch(function (error) {
-        Swal.fire("Error", error.message, "error");
-      });
-  }
+// ---------------- AUTH ----------------
+function signup() {
+  var email = document.getElementById("email").value;
+  var password = document.getElementById("password").value;
+  auth.createUserWithEmailAndPassword(email, password)
+    .then(function (userCredential) {
+      Swal.fire("Signup Successful!", "Welcome " + userCredential.user.email, "success");
+      startQuiz();
+    })
+    .catch(function (error) {
+      Swal.fire("Error", error.message, "error");
+    });
+}
 
-  function login() {
-    var email = document.getElementById("email").value;
-    var password = document.getElementById("password").value;
-    auth.signInWithEmailAndPassword(email, password)
-      .then(function (userCredential) {
-        Swal.fire("Login Successful!", "Welcome back " + userCredential.user.email, "success");
-        startQuiz();
-      })
-      .catch(function (error) {
-        Swal.fire("Error", error.message, "error");
-      });
-  }
+function login() {
+  var email = document.getElementById("email").value;
+  var password = document.getElementById("password").value;
+  auth.signInWithEmailAndPassword(email, password)
+    .then(function (userCredential) {
+      Swal.fire("Login Successful!", "Welcome back " + userCredential.user.email, "success");
+      startQuiz();
+    })
+    .catch(function (error) {
+      Swal.fire("Error", error.message, "error");
+    });
+}
 
-  function googleLogin() {
-    var provider = new firebase.auth.GoogleAuthProvider();
-    auth.signInWithPopup(provider)
-      .then(function (result) {
-        var user = result.user;
-        Swal.fire("Welcome!", "Signed in as " + user.displayName, "success");
-        startQuiz();
-      })
-      .catch(function (error) {
-        Swal.fire("Error", error.message, "error");
-      });
-  }
 
-  auth.onAuthStateChanged(function (user) {
-    if (user) {
-      console.log("User logged in:", user.email);
-    } else {
-      console.log("User logged out");
-    }});
+auth.onAuthStateChanged(function (user) {
+  if (user) {
+    console.log("User logged in:", user.email);
+  } else {
+    console.log("User logged out");
+  }
+});      
